@@ -1,0 +1,59 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:test_app/logic/controller/product_controller.dart';
+
+class FormTextField extends StatelessWidget {
+  FormTextField({super.key});
+
+  final controller = Get.find<ProductController>();
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<ProductController>(
+      builder: (_) => TextField(
+        controller: controller.serachTextController,
+        cursorColor: Colors.black,
+        keyboardType: TextInputType.text,
+        onChanged: (searchName) {
+          controller.addSearchToList(searchName);
+        },
+        decoration: InputDecoration(
+          fillColor: Colors.white,
+          focusColor: Colors.red,
+          prefixIcon: const Icon(Icons.search, color: Colors.grey),
+          suffixIcon: controller.serachTextController.text.isNotEmpty
+              ? IconButton(
+                  onPressed: () {
+                    controller.clearSearch();
+                  },
+                  icon: const Icon(Icons.close, color: Colors.grey),
+                )
+              : null,
+          hintText: "Search with name & price",
+          hintStyle: const TextStyle(
+            color: Colors.black45,
+            fontSize: 16,
+            fontWeight: FontWeight.w500,
+          ),
+          filled: true,
+          enabledBorder: OutlineInputBorder(
+            borderSide: const BorderSide(color: Colors.white),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderSide: const BorderSide(color: Colors.white),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          errorBorder: OutlineInputBorder(
+            borderSide: const BorderSide(color: Colors.white),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          focusedErrorBorder: OutlineInputBorder(
+            borderSide: const BorderSide(color: Colors.white),
+            borderRadius: BorderRadius.circular(10),
+          ),
+        ),
+      ),
+    );
+  }
+}
